@@ -12,6 +12,20 @@ const ContactUs: React.FC = () => {
                 <h3 className="text-2xl font-bold text-cream">
                     Feel free to contact us for any inquiries, and we will get back to you as soon as possible
                 </h3>
+                <div className="flex flex-col gap-3">
+                    {[
+                        { label: 'WHOLESALE', email: 'wholesale@californicanursery.com' },
+                        { label: 'RETAIL', email: 'retail@californicanursery.com' },
+                        { label: 'GENERAL INQUIRIES', email: 'info@californicanursery.com' },
+                    ].map(({ label, email }) => (
+                        <div key={label} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                            <span className="text-cream/60 text-sm font-semibold tracking-wide">{label}:</span>
+                            <a href={`mailto:${email}`} className="text-cream hover:text-lime transition-colors text-sm">
+                                {email}
+                            </a>
+                        </div>
+                    ))}
+                </div>
                 <a
                     href="https://www.instagram.com/californicanursery/"
                     target="_blank"
